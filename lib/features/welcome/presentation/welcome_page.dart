@@ -1,4 +1,7 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../app/router.dart';
 
 /// Temporary first screen. It will be replaced by the auth flow.
 class WelcomePage extends StatelessWidget {
@@ -27,6 +30,12 @@ class WelcomePage extends StatelessWidget {
                 'Plan, track and finish work together.',
                 style: textTheme.bodyLarge,
                 textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: () => context.go(AppRoutes.projects),
+                icon: const Icon(Icons.arrow_forward),
+                label: const Text('Get started'),
               ),
             ],
           ),
