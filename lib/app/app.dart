@@ -22,3 +22,29 @@ class TaskFlowApp extends ConsumerWidget {
     );
   }
 }
+
+/// Shown instead of the app when it was built without Supabase settings.
+class MissingConfigApp extends StatelessWidget {
+  const MissingConfigApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      home: const Scaffold(
+        body: Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'Supabase is not configured.\n\n'
+              'Copy env.example.json to env.json, fill in your project URL and '
+              'key, then run:\nflutter run --dart-define-from-file=env.json',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
