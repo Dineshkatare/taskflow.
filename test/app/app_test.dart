@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/app/app.dart';
 import 'package:taskflow/app/router.dart';
+import 'package:taskflow/features/projects/presentation/project_list_screen.dart';
 import 'package:taskflow/features/welcome/presentation/welcome_page.dart';
 
 void main() {
@@ -23,5 +24,17 @@ void main() {
       AppRoutes.welcome,
     );
     expect(find.byType(WelcomePage), findsOneWidget);
+  });
+
+  testWidgets('Get started opens the project list', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: TaskFlowApp()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ProjectListScreen), findsOneWidget);
+    expect(find.text('Website relaunch'), findsOneWidget,
+        reason: 'sample data');
   });
 }
