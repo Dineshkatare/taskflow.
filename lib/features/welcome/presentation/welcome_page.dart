@@ -1,31 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Root widget of the TaskFlow app.
-///
-/// Holds app-wide configuration (title, theme). Routing, state management
-/// and localization are added here in later steps.
-class TaskFlowApp extends StatelessWidget {
-  const TaskFlowApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TaskFlow',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4F46E5)),
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF4F46E5),
-          brightness: Brightness.dark,
-        ),
-      ),
-      home: const WelcomePage(),
-    );
-  }
-}
-
 /// Temporary first screen. It will be replaced by the auth flow.
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
